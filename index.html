@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shree Bhoomi - Smart Farming Platform</title>
+
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#f8faf5;
+      overflow-x:hidden;
+      color:#111;
+    }
+
+    :root{
+      --dark:#14532d;
+      --green:#22c55e;
+      --gold:#facc15;
+      --light:#f8faf5;
+    }
+
+    /* =========================
+       NAVBAR
+    ========================== */
+
+    .navbar{
+      position:fixed;
+      width:100%;
+      top:0;
+      left:0;
+      padding:18px 7%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(20,83,45,0.9);
+      backdrop-filter:blur(12px);
+      z-index:1000;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      color:white;
+      font-size:1.5rem;
+      font-weight:700;
+    }
+
+    .logo img{
+      width:50px;
+      height:50px;
+      border-radius:50%;
+      object-fit:cover;
+      border:2px solid white;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+    }
+
+    .nav-links a{
+      color:white;
+      text-decoration:none;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:var(--gold);
+    }
+
+    .download-btn{
+      background:var(--gold);
+      color:black;
+      text-decoration:none;
+      padding:12px 25px;
+      border-radius:40px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .download-btn:hover{
+      transform:translateY(-4px);
+    }
+
+    .menu-btn{
+      display:none;
+      color:white;
+      font-size:1.8rem;
+      cursor:pointer;
+    }
+
+    /* =========================
+       HERO
+    ========================== */
+
+    .hero{
+      min-height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),
+      url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:0 20px;
+    }
+
+    .hero-content{
+      max-width:900px;
+      color:white;
+    }
+
+    .hero h1{
+      font-size:4rem;
+      margin-bottom:20px;
+      line-height:1.2;
+    }
+
+    .hero p{
+      font-size:1.2rem;
+      margin-bottom:35px;
+      color:#ddd;
+      line-height:1.7;
+    }
+
+    .hero-buttons{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:15px 35px;
+      border-radius:40px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.4s;
+      display:inline-block;
+    }
+
+    .btn-primary{
+      background:var(--green);
+      color:white;
+    }
+
+    .btn-secondary{
+      border:2px solid white;
+      color:white;
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+    }
+
+    /* =========================
+       SECTIONS
+    ========================== */
+
+    section{
+      padding:100px 7%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:2.7rem;
+      color:var(--dark);
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      color:#666;
+    }
+
+    /* =========================
+       ABOUT
+    ========================== */
+
+    .about{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:60px;
+      align-items:center;
+    }
+
+    .about img{
+      width:100%;
+      border-radius:25px;
+      box-shadow:0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    .about-text h3{
+      font-size:2rem;
+      margin-bottom:20px;
+      color:var(--dark);
+    }
+
+    .about-text p{
+      line-height:1.9;
+      color:#555;
+    }
+
+    /* =========================
+       CARDS
+    ========================== */
+
+    .card-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.4);
+      backdrop-filter:blur(12px);
+      border-radius:25px;
+      padding:35px;
+      transition:0.4s;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+      border:1px solid rgba(255,255,255,0.3);
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+    }
+
+    .card i{
+      font-size:2.7rem;
+      color:var(--green);
+      margin-bottom:20px;
+    }
+
+    .card h3{
+      margin-bottom:15px;
+      color:var(--dark);
+    }
+
+    .card p{
+      color:#555;
+      line-height:1.8;
+    }
+
+ 
+
+    /* =========================
+       STATS
+    ========================== */
+
+    .stats{
+      background:linear-gradient(135deg,#14532d,#22c55e);
+      color:white;
+    }
+
+    .stats-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:30px;
+      text-align:center;
+    }
+
+    .stat h2{
+      font-size:3rem;
+      color:var(--gold);
+      margin-bottom:10px;
+    }
+
+    /* =========================
+       EXPERTS
+    ========================== */
+
+    .expert-card{
+      text-align:center;
+    }
+
+    .expert-card img{
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      object-fit:cover;
+      margin-bottom:20px;
+      border:4px solid var(--green);
+    }
+
+    /* =========================
+       APP SECTION
+    ========================== */
+
+    .app-section{
+      background:linear-gradient(135deg,#14532d,#22c55e);
+      border-radius:30px;
+      padding:60px;
+      color:white;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:40px;
+      align-items:center;
+    }
+
+    .app-section img{
+      width:100%;
+      max-width:320px;
+      display:block;
+      margin:auto;
+      animation:float 3s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0);}
+      50%{transform:translateY(-15px);}
+      100%{transform:translateY(0);}
+    }
+
+    /* =========================
+       CERTIFICATE
+    ========================== */
+
+    .certificate{
+      text-align:center;
+    }
+
+    .certificate-box{
+      background:white;
+      display:inline-block;
+      padding:50px;
+      border-radius:25px;
+      box-shadow:0 15px 40px rgba(0,0,0,0.1);
+    }
+
+    .certificate-box i{
+      font-size:4rem;
+      color:gold;
+      margin-bottom:20px;
+    }
+
+    /* =========================
+       TESTIMONIALS
+    ========================== */
+
+    .testimonial{
+      text-align:center;
+    }
+
+    .testimonial img{
+      width:90px;
+      height:90px;
+      border-radius:50%;
+      margin-bottom:20px;
+      object-fit:cover;
+    }
+
+    /* =========================
+       CONTACT
+    ========================== */
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .contact-card{
+      background:white;
+      border-radius:20px;
+      padding:35px;
+      text-align:center;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+      transition:0.4s;
+    }
+
+    .contact-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .contact-card i{
+      font-size:2rem;
+      color:var(--green);
+      margin-bottom:15px;
+    }
+
+    /* =========================
+       FOOTER
+    ========================== */
+
+    footer{
+      background:#0f172a;
+      color:white;
+      text-align:center;
+      padding:40px 20px;
+      border-top:4px solid #22c55e;
+      position:relative;
+      overflow:hidden;
+    }
+
+    footer::before{
+      content:'';
+      position:absolute;
+      top:-120px;
+      left:50%;
+      transform:translateX(-50%);
+      width:350px;
+      height:350px;
+      background:rgba(34,197,94,0.15);
+      filter:blur(120px);
+      border-radius:50%;
+    }
+
+    .footer-logo{
+      font-size:2rem;
+      font-weight:700;
+      margin-bottom:10px;
+      color:#22c55e;
+      position:relative;
+      z-index:2;
+    }
+
+    .footer-text{
+      color:#cbd5e1;
+      margin-bottom:25px;
+      position:relative;
+      z-index:2;
+    }
+
+    .socials{
+      margin-bottom:30px;
+      position:relative;
+      z-index:2;
+    }
+
+    .socials a{
+      width:50px;
+      height:50px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      margin:0 10px;
+      border-radius:50%;
+      text-decoration:none;
+      background:rgba(255,255,255,0.08);
+      color:white;
+      font-size:1.2rem;
+      transition:0.4s ease;
+    }
+
+    .socials a:hover{
+      transform:translateY(-6px) scale(1.1);
+      background:#22c55e;
+    }
+
+    .footer-links{
+      margin-bottom:25px;
+      position:relative;
+      z-index:2;
+    }
+
+    .footer-links a{
+      color:#e2e8f0;
+      text-decoration:none;
+      margin:0 15px;
+      transition:0.3s;
+    }
+
+    .footer-links a:hover{
+      color:#22c55e;
+    }
+
+    .copyright{
+      color:#94a3b8;
+      margin-bottom:12px;
+      font-size:14px;
+      position:relative;
+      z-index:2;
+    }
+
+    .footer-credit{
+      font-size:15px;
+      color:#cbd5e1;
+      position:relative;
+      z-index:2;
+    }
+
+    .footer-credit a{
+      text-decoration:none;
+      font-weight:600;
+    }
+
+    .footer-credit a:first-child{
+      color:#facc15;
+    }
+
+    .footer-credit a:last-child{
+      color:#22c55e;
+    }
+
+    /* =========================
+       WHATSAPP BUTTON
+    ========================== */
+
+    /* =========================
+   FAQ CHATBOT
+========================= */
+
+.chatbot-container{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  z-index:1000;
+}
+
+.chatbot-toggle{
+  width:65px;
+  height:65px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#14532d,#22c55e);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.8rem;
+  cursor:pointer;
+  box-shadow:0 10px 25px rgba(0,0,0,0.25);
+  transition:0.3s;
+}
+
+.chatbot-toggle:hover{
+  transform:scale(1.1);
+}
+
+.chatbot-box{
+  width:320px;
+  background:white;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 15px 40px rgba(0,0,0,0.2);
+  position:absolute;
+  bottom:80px;
+  right:0;
+  display:none;
+}
+
+.chat-header{
+  background:linear-gradient(135deg,#14532d,#22c55e);
+  color:white;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.chat-header h3{
+  font-size:1rem;
+}
+
+.chat-header span{
+  cursor:pointer;
+  font-size:1.2rem;
+}
+
+.chat-body{
+  padding:20px;
+  height:260px;
+  overflow-y:auto;
+  background:#f8faf5;
+}
+
+.bot-message{
+  background:#e2fbe8;
+  padding:12px 15px;
+  border-radius:15px;
+  margin-bottom:15px;
+  color:#14532d;
+  font-size:0.95rem;
+  line-height:1.5;
+}
+
+.user-message{
+  background:#14532d;
+  color:white;
+  padding:12px 15px;
+  border-radius:15px;
+  margin-bottom:15px;
+  margin-left:auto;
+  width:fit-content;
+  max-width:85%;
+  font-size:0.95rem;
+}
+
+.faq-buttons{
+  padding:15px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  background:white;
+}
+
+.faq-buttons button{
+  border:none;
+  padding:10px 15px;
+  border-radius:30px;
+  background:#22c55e;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+  font-size:0.85rem;
+}
+
+.faq-buttons button:hover{
+  background:#14532d;
+}
+
+@media(max-width:500px){
+
+  .chatbot-box{
+    width:290px;
+    right:-5px;
+  }
+
+}
+    /* =========================
+       RESPONSIVE
+    ========================== */
+
+    @media(max-width:900px){
+
+      .nav-links{
+        position:absolute;
+        top:80px;
+        left:-100%;
+        width:100%;
+        background:var(--dark);
+        flex-direction:column;
+        text-align:center;
+        padding:30px 0;
+        transition:0.4s;
+      }
+
+      .nav-links.active{
+        left:0;
+      }
+
+      .menu-btn{
+        display:block;
+      }
+
+      .download-btn{
+        display:none;
+      }
+
+      .hero h1{
+        font-size:2.8rem;
+      }
+    }
+
+    @media(max-width:600px){
+
+      section{
+        padding:80px 5%;
+      }
+
+      .hero h1{
+        font-size:2.2rem;
+      }
+
+      .btn{
+        width:100%;
+      }
+
+      .footer-links{
+        display:flex;
+        flex-direction:column;
+        gap:12px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar">
+
+    <div class="logo">
+      <img src="logo.jpeg" alt="">
+      Shree Bhoomi
+    </div>
+
+    <div class="nav-links" id="navLinks">
+
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#experts">Experts</a>
+      <a href="#contact">Contact</a>
+
+    </div>
+
+    <a href="app-release.apk" class="download-btn" download>
+      Download App
+    </a>
+
+    <div class="menu-btn" id="menuBtn">
+      <i class="fa-solid fa-bars"></i>
+    </div>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+
+    <div class="hero-content" data-aos="fade-up">
+
+      <h1>
+        Empowering Farmers Digitally
+      </h1>
+
+      <p>
+        Smart agriculture platform for Indian farmers with
+        AI support, weather alerts, crop guidance,
+        and government schemes.
+      </p>
+
+      <div class="hero-buttons">
+
+        <a href="app-release.apk" class="btn btn-primary" download>
+          Download App
+        </a>
+
+        <a href="#services" class="btn btn-secondary">
+          Explore Services
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <div class="section-title">
+
+      <h2>About Shree Bhoomi</h2>
+
+      <p>
+        Building the Future of Digital Agriculture
+      </p>
+
+    </div>
+
+    <div class="about">
+
+      <img
+      src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=1200&auto=format&fit=crop"
+      alt=""
+      data-aos="fade-right">
+
+      <div class="about-text" data-aos="fade-left">
+
+        <h3>
+          Smart Farming Solutions
+        </h3>
+
+        <p>
+          Shree Bhoomi helps farmers with modern technology,
+          weather updates, crop monitoring, soil testing,
+          AI-powered farming support, and expert consultation.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SERVICES -->
+
+  <section id="services">
+
+    <div class="section-title">
+
+      <h2>Our Services</h2>
+
+      <p>
+        Everything Farmers Need in One Platform
+      </p>
+
+    </div>
+
+    <div class="card-grid">
+
+      <div class="card" data-aos="zoom-in">
+
+        <i class="fa-solid fa-cloud-sun-rain"></i>
+
+        <h3>Weather Updates</h3>
+
+        <p>
+          Get live weather forecasts and rainfall alerts.
+        </p>
+
+      </div>
+
+      <div class="card" data-aos="zoom-in">
+
+        <i class="fa-solid fa-seedling"></i>
+
+        <h3>Crop Guidance</h3>
+
+        <p>
+          AI-powered crop suggestions and farming support.
+        </p>
+
+      </div>
+
+      <div class="card" data-aos="zoom-in">
+
+        <i class="fa-solid fa-flask"></i>
+
+        <h3>Soil Testing</h3>
+
+        <p>
+          Understand soil health for better productivity.
+        </p>
+
+      </div>
+
+      <div class="card" data-aos="zoom-in">
+
+        <i class="fa-solid fa-building-columns"></i>
+
+        <h3>Govt Schemes</h3>
+
+        <p>
+          Latest subsidy and agriculture scheme updates.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- STATS -->
+
+  <section class="stats">
+
+    <div class="stats-grid">
+
+      <div class="stat">
+        <h2>25K+</h2>
+        <p>Farmers Connected</p>
+      </div>
+
+      <div class="stat">
+        <h2>100+</h2>
+        <p>Experts</p>
+      </div>
+
+      <div class="stat">
+        <h2>15+</h2>
+        <p>States Covered</p>
+      </div>
+
+      <div class="stat">
+        <h2>24/7</h2>
+        <p>Support</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- EXPERTS -->
+
+  <section id="experts">
+
+    <div class="section-title">
+
+      <h2>Our Experts</h2>
+
+      <p>
+        Professional Agriculture Advisors
+      </p>
+
+    </div>
+
+    <div class="card-grid">
+
+      <div class="card expert-card">
+
+        <img src="https://avatars.githubusercontent.com/u/154740336?v=4">
+
+        <h3>Bhavya S Solanki</h3>
+
+        <p>Co-Founder and Ai Specialist</p>
+
+      </div>
+
+      <div class="card expert-card">
+
+        <img src="https://rudradavee.netlify.app/propertys/img/pefi.png">
+
+        <h3>Rudra dave</h3>
+
+        <p>Founder and CEO</p>
+
+      </div>
+
+      <div class="card expert-card">
+
+        <img src="https://images.unsplash.com/flagged/photo-1571367034861-e6729ad9c2d5?q=80&w=1528&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+
+        <h3>Arjun Mehta</h3>
+
+        <p>Weather Advisor</p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- APP -->
+
+  <section>
+
+    <div class="app-section">
+
+      <div>
+
+        <h2 style="font-size:1.2rem; margin-bottom:20px;" href="app-release.apk" download>
+          Download Our App
+        </h2>
+
+        <p style="line-height:1.8;">
+          Access AI farming support, weather alerts,
+          crop disease detection, and expert advice
+          directly from your smartphone.
+        </p>
+
+        <br>
+
+        <a href="app-release.apk" class="btn btn-primary" download>
+          Download Now
+        </a>
+
+      </div>
+
+      <div>
+
+        <img
+        src="https://cdn-icons-png.flaticon.com/512/888/888879.png"
+        alt="app">
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CERTIFICATE -->
+
+  <section class="certificate">
+
+    <div class="section-title">
+
+      <h2>Government Certified</h2>
+
+      <p>
+        Trusted Agriculture Support Platform
+      </p>
+
+    </div>
+
+    <div class="certificate-box">
+
+      <i class="fa-solid fa-award"></i>
+
+      <h3>
+        Certified Agriculture Platform
+      </h3>
+
+      <br>
+
+      <p>
+        Recognized for empowering Indian farmers
+        through digital agriculture initiatives.
+      </p>
+
+      <br>
+      <!-- logo gov -->
+       <img src="govment.png" alt="" style="width:150px; margin-bottom:20px;">
+       <p style="color:#555; line-height:1.8;">
+        A Certificate of Excellence in Digital Agriculture awarded by the Government of India for outstanding contribution to empowering farmers with technology and support.
+       </p>
+      <a href="img/c.png" download class="btn btn-primary" style="margin-top:20px;">
+  Download Certificate
+</a>
+
+    </div>
+
+  </section>
+
+  <!-- TESTIMONIALS -->
+
+  <section>
+
+    <div class="section-title">
+
+      <h2>Farmer Testimonials</h2>
+
+      <p>
+        What Farmers Say About Us
+      </p>
+
+    </div>
+
+    <div class="card-grid">
+
+      <div class="card testimonial">
+
+        <img src="https://images.unsplash.com/photo-1618926749434-0578ceecdfab?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+
+        <h3>Ramesh Patel</h3>
+
+        <p>
+          “Very useful platform for weather updates
+          and crop support.”
+        </p>
+
+      </div>
+
+      <div class="card testimonial">
+
+        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+
+        <h3>Zain Shah</h3>
+
+        <p>
+          “Easy to use and very helpful for farmers.”
+        </p>
+
+      </div>
+
+      <div class="card testimonial">
+
+        <img src="https://randomuser.me/api/portraits/men/50.jpg">
+
+        <h3>Mahesh Kumar</h3>
+
+        <p>
+          “Best farming app with useful government schemes.”
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <div class="section-title">
+
+      <h2>Contact Us</h2>
+
+      <p>
+        Connect With Us Anytime
+      </p>
+
+    </div>
+
+    <div class="contact-grid">
+
+      <div class="contact-card">
+
+        <i class="fa-solid fa-phone"></i>
+
+        <h3>Phone</h3>
+
+        <p>+91 7567931200</p>
+
+      </div>
+
+      <div class="contact-card">
+
+        <i class="fa-solid fa-envelope"></i>
+
+        <h3>Email</h3>
+
+        <p>Rudrajdave19026@gmail.com <span>bhavya.solanki6696@gmail.com</span></p>
+
+      </div>
+
+      <div class="contact-card">
+
+        <i class="fa-solid fa-location-dot"></i>
+
+        <h3>Location</h3>
+
+        <p>Gujarat, India</p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-logo">
+      Shree Bhoomi
+    </div>
+
+    <p class="footer-text">
+      Empowering Farmers Digitally with Smart Agriculture Solutions.
+    </p>
+
+    <!-- SOCIALS -->
+
+    <div class="socials">
+
+     
+      <a href="https://agriwelfare.gov.in/" target="_blank" >
+        <i class="fa-solid fa-dharmachakra"></i>
+      </a>
+
+      <a href="https://shreebhoomi-apk.netlify.app/" target="_blank" >
+       <i class="fa-solid fa-globe"></i>
+      </a>
+
+      <a href="app-release.apk" download>
+        <i class="fa-solid fa-download"></i>
+
+      </a>
+        <a href="index.html" >
+        <i class="fa-solid fa-wheat-awn"></i>
+      </a>
+      
+
+    </div>
+
+    <!-- QUICK LINKS -->
+
+    <div class="footer-links">
+
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#experts">Experts</a>
+      <a href="#contact">Contact</a>
+
+    </div>
+
+    <p class="copyright">
+      ©  Shree Bhoomi. All Rights Reserved.
+    </p>
+
+    <p class="footer-credit">
+      Created by 
+      <a href="https://bhavyasolanki.netlify.app">Bhavya</a> 
+      & 
+      <a href="https://rudradavee.netlify.app">Rudra</a>
+    </p>
+
+  </footer>
+<!-- Chatbot -->
+  <div class="chatbot-container">
+
+  <div class="chatbot-toggle" id="chatToggle">
+    <i class="fa-solid fa-comments"></i>
+  </div>
+
+  <div class="chatbot-box" id="chatBox">
+
+    <div class="chat-header">
+      <h3>Shree Bhoomi AI Help</h3>
+      <span id="closeChat">
+        <i class="fa-solid fa-xmark"></i>
+      </span>
+    </div>
+
+    <div class="chat-body" id="chatBody">
+
+      <div class="bot-message">
+        👋 Hello Farmer! Ask me anything.
+      </div>
+
+    </div>
+
+    <div class="faq-buttons">
+
+      <button onclick="sendFAQ('How to download app?')">
+        Download App
+      </button>
+
+      <button onclick="sendFAQ('What services available?')">
+        Services
+      </button>
+
+      <button onclick="sendFAQ('How to contact experts?')">
+        Contact Experts
+      </button>
+
+      <button onclick="sendFAQ('Government schemes info')">
+        Govt Schemes
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+  <!-- AOS -->
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+
+  const chatToggle = document.getElementById('chatToggle');
+  const chatBox = document.getElementById('chatBox');
+  const closeChat = document.getElementById('closeChat');
+  const chatBody = document.getElementById('chatBody');
+
+  chatToggle.onclick = () => {
+    chatBox.style.display = 'block';
+  };
+
+  closeChat.onclick = () => {
+    chatBox.style.display = 'none';
+  };
+
+  function sendFAQ(question){
+
+    const userMsg = document.createElement('div');
+    userMsg.className = 'user-message';
+    userMsg.innerText = question;
+
+    chatBody.appendChild(userMsg);
+
+    const botMsg = document.createElement('div');
+    botMsg.className = 'bot-message';
+
+    let answer = '';
+
+    if(question.includes('download')){
+      answer = 'You can download the Shree Bhoomi app using the Download App button available on the homepage.';
+    }
+
+    else if(question.includes('services')){
+      answer = 'We provide weather updates, crop guidance, soil testing, and government scheme support.';
+    }
+
+    else if(question.includes('contact')){
+      answer = 'You can contact our agriculture experts from the Contact section of the website.';
+    }
+
+    else if(question.includes('Government') || question.includes('Govt')){
+      answer = 'We provide latest agriculture subsidy and government scheme updates for farmers.';
+    }
+
+    else{
+      answer = 'Sorry, I could not understand your question.';
+    }
+
+    setTimeout(() => {
+
+      botMsg.innerText = answer;
+      chatBody.appendChild(botMsg);
+
+      chatBody.scrollTop = chatBody.scrollHeight;
+
+    }, 500);
+
+  }
+
+</script>
+  <script>
+
+    AOS.init({
+      duration:1000,
+      once:true
+    });
+
+    // MOBILE MENU
+
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.onclick = () => {
+      navLinks.classList.toggle('active');
+    };
+
+  </script>
+
+</body>
+</html>
